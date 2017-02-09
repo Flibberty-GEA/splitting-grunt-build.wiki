@@ -21,6 +21,13 @@ Welcome to the splitting-grunt-build wiki!
 
 При этом, в данном случае, **options** перенаправляется в [clean-css](https://www.npmjs.com/package/clean-css). 
 
+**Важно**: на данный момент мы не можем использовать **renameTask** вместе с [jit-grunt](https://www.npmjs.com/package/jit-grunt). Пруф - [Does not support renameTask](https://github.com/shootaroo/jit-grunt/issues/39). Поэтому либо отказываемся от renameTask, либо отказываемся от jit-grunt, грузим модули в грант по старинке:
+> grunt.loadNpmTasks('grunt-contrib-cssmin');
+
+и используем renameTask, например так:
+>         grunt.renameTask('watch', 'delta');
+>         grunt.registerTask('watch', ['build', 'delta']);
+
 ***
 
 Дополнительные источники:
